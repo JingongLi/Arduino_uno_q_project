@@ -1,0 +1,5 @@
+name: LCD Python Dashboard
+description: Hybrid Python + STM32 app driving the DFR0997 IPS LCD via Arduino_RouterBridge.
+ports: []
+bricks: []
+icon: 🖥️
