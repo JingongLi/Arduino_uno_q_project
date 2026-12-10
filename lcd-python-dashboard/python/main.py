@@ -1,10 +1,14 @@
 """Hybrid Python + STM32 LCD Dashboard for Arduino UNO Q (DFR0997 via RouterBridge)."""
 
 import glob
+import os
 import socket
 import time
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from arduino.app_utils import App, Bridge
+
+LOCAL_TZ = ZoneInfo(os.environ.get("TZ", "America/Los_Angeles"))
 
 # 24-bit RGB888 colors matching DFRobot_LcdDisplay.h
 BLACK = 0x000000
@@ -219,7 +223,7 @@ def loop():
     cpu_pct = read_cpu_percent()
     ram_pct, ram_used, ram_total = read_mem_info()
     temp_c = read_soc_temp_c()
-    now_str = datetime.now().strftime("%H:%M:%S")
+    now_str = datetime.now(LOCAL_TZ).strftime("%H:%M:%S")
 
     lcd.update_string(ui["clock"], 210, 12, now_str, FONT_SMALL, WHITE)
 
