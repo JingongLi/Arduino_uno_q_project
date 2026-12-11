@@ -1,0 +1,7 @@
+name: AI Vision LCD
+icon: 🤖
+description: DFR1154 USB camera + Edge Impulse object detection + Web UI + live DFR0997 IPS LCD HUD via Arduino_RouterBridge.
+
+bricks:
+  - arduino:video_object_detection
+  - arduino:web_ui

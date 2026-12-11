@@ -1,0 +1,6 @@
+name: USB Camera Stream
+description: Live MJPEG web camera stream from DFR1154 ESP32-S3 UVC camera (/dev/video2).
+ports:
+  - 8080
+bricks: []
+icon: 📷
